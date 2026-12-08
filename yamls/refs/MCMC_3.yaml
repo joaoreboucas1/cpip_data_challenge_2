@@ -1,0 +1,82 @@
+# Reference point of MCMC_3: best fit of MIN_3 (chi2 = 338.44)
+As_1e9:
+  ref:
+    loc: 2.334446
+ns:
+  ref:
+    loc: 1.019082
+H0:
+  ref:
+    loc: 72.486817
+omegab:
+  ref:
+    loc: 0.030027
+omegam:
+  ref:
+    loc: 0.282138
+w:
+  ref:
+    loc: -0.754569
+roman_DZ_S1:
+  ref:
+    loc: -0.001859
+roman_DZ_S2:
+  ref:
+    loc: -0.002029
+roman_DZ_S3:
+  ref:
+    loc: 0.000956
+roman_DZ_S4:
+  ref:
+    loc: -9.2e-05
+roman_DZ_S5:
+  ref:
+    loc: -0.000573
+roman_DZ_S6:
+  ref:
+    loc: -0.000615
+roman_DZ_S7:
+  ref:
+    loc: -0.001028
+roman_DZ_S8:
+  ref:
+    loc: 0.001885
+roman_M1:
+  ref:
+    loc: -0.005076
+roman_M2:
+  ref:
+    loc: -0.002113
+roman_M3:
+  ref:
+    loc: -0.002903
+roman_M4:
+  ref:
+    loc: 0.001084
+roman_M5:
+  ref:
+    loc: -0.002757
+roman_M6:
+  ref:
+    loc: 0.010683
+roman_M7:
+  ref:
+    loc: -0.000376
+roman_M8:
+  ref:
+    loc: -0.011095
+roman_A1_1:
+  ref:
+    loc: 0.545954
+roman_A1_2:
+  ref:
+    loc: -2.904368
+roman_BARYON_Q1:
+  ref:
+    loc: -51.72477
+roman_BARYON_Q2:
+  ref:
+    loc: -11.187451
+roman_BARYON_Q3:
+  ref:
+    loc: -2.509989

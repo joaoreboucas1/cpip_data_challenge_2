@@ -23,6 +23,7 @@ likelihood:
 params: !defaults
   - params_cosmo_wcdm
   - params_source_NLA
+  - refs/MCMC_5
 
 theory:
   camb:
@@ -40,7 +41,7 @@ theory:
 
 sampler:
   mcmc:
-    covmat: 
+    covmat: ./projects/cpip_data_challenge_2/yamls/BPCA_VAL_2.covmat
     covmat_params:
     learn_proposal: True
     learn_proposal_Rminus1_min: 0.03
