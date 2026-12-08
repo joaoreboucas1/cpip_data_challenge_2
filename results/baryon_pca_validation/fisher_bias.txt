@@ -3,10 +3,12 @@ Check, chi2(fiducial data vector - model at fiducial, Q = 0): DMO 6.25e-12, BAHA
 Check, chi2 computed by the likelihood for BPCA_VAL_2 (DMO data) at the fiducial: 6.25e-12
 
 Computing derivatives (step scale 1.0) ...
+  Check, max |dm/dQ1 - PC1|/max|PC1| = 3.73e-14
 
 Computing derivatives (step scale 0.5) ...
+  Check, max |dm/dQ1 - PC1|/max|PC1| = 1.20e-13
 
-=== PCA (Q1..Q3 marginalized) ===
+=== 3 PCs (Q1..Q3 marginalized, as in the yamls) ===
   Fisher errors: sigma(Omega_m) = 0.0176, sigma(S8) = 0.0188, corr = 0.668
   Predicted mean shifts with respect to the truth (in units of sigma), and 2D bias:
     DMO       dOmega_m =  -0.000 sigma, dS8 =  +0.000 sigma, 2D bias =   0.000   (half step:   0.000)
@@ -16,6 +18,17 @@ Computing derivatives (step scale 0.5) ...
     BAHAMAS  - DMO     :   0.190   (half step:   0.191)
     OWLS-AGN - DMO     :   0.681   (half step:   0.681)
     BAHAMAS  - OWLS-AGN:   0.607   (half step:   0.605)
+
+=== 4 PCs (Q1..Q4 marginalized) ===
+  Fisher errors: sigma(Omega_m) = 0.0180, sigma(S8) = 0.0188, corr = 0.660
+  Predicted mean shifts with respect to the truth (in units of sigma), and 2D bias:
+    DMO       dOmega_m =  -0.000 sigma, dS8 =  +0.000 sigma, 2D bias =   0.000   (half step:   0.000)
+    BAHAMAS   dOmega_m =  -0.153 sigma, dS8 =  -0.028 sigma, 2D bias =   0.181   (half step:   0.182)
+    OWLS-AGN  dOmega_m =  -0.569 sigma, dS8 =  -0.626 sigma, 2D bias =   0.660   (half step:   0.660)
+  2D bias between the means of the validation runs (difference of means):
+    BAHAMAS  - DMO     :   0.181   (half step:   0.182)
+    OWLS-AGN - DMO     :   0.660   (half step:   0.660)
+    BAHAMAS  - OWLS-AGN:   0.599   (half step:   0.597)
 
 === no PCA (Q fixed to 0) ===
   Fisher errors: sigma(Omega_m) = 0.0148, sigma(S8) = 0.0106, corr = 0.768

@@ -8,7 +8,8 @@
 # (max - min)/sqrt(12) so that parameters weakly constrained by shear alone (ns, omegab) stay bounded, as in the MCMC.
 # S8 = sigma8 sqrt(Omega_m/0.3) is propagated with its Jacobian (sigma8 from CAMB at each step).
 # The 2D bias between two means is b = sqrt(delta^T Sigma_2^-1 delta), delta = difference of the (Omega_m, S8) means
-# and Sigma_2 the (Omega_m, S8) block of F^-1. Also reported without the PCs (Q fixed to 0) for comparison.
+# and Sigma_2 the (Omega_m, S8) block of F^-1. Reported with 3 PCs (as in the yamls), with 4 PCs and without the PCs
+# (Q fixed to 0). Q4 is fixed in the yamls, but it enters linearly (dv += Q4 PC4), so its derivative is PC4 itself.
 #
 # Usage (cocoa environment, after `source start_cocoa.sh` and the patches in patches/):
 #   python fisher_bias.py
@@ -103,7 +104,10 @@ if __name__ == "__main__":
             prior_var.append(prior["scale"]**2)
         else:
             prior_var.append((prior["max"] - prior["min"])**2/12)
-    F_prior = np.diag(1/np.array(prior_var))
+    # Q4: derivative = PC4, flat prior [-1.142, 1.024] from pcs_summary.txt
+    pcs = np.loadtxt(os.path.join(PROJECT, "data/BARYON_PCA_ANTILLES.txt"))[:SHEAR_LEN]
+    params_all = sampled + ["roman_BARYON_Q4"]
+    F_prior = np.diag(1/np.array(prior_var + [(1.024 + 1.142)**2/12]))
 
     def derivatives(scale):
         D = np.zeros((SHEAR_LEN, len(sampled)))
@@ -113,11 +117,13 @@ if __name__ == "__main__":
             plus, minus = evaluate({**fid, p: fid[p] + h}), evaluate({**fid, p: fid[p] - h})
             D[:, k] = (plus[0] - minus[0])/(2*h)
             dS8[k] = (plus[1] - minus[1])/(2*h)
-        return D, dS8
+        q1 = D[:, sampled.index("roman_BARYON_Q1")]
+        log(f"  Check, max |dm/dQ1 - PC1|/max|PC1| = {np.abs(q1 - pcs[:, 0]).max()/np.abs(pcs[:, 0]).max():.2e}")
+        return np.column_stack([D, pcs[:, 3]]), np.append(dS8, 0.0)
 
     def biases(D, dS8, keep):
         """Mean shifts in (Omega_m, S8), their 2D covariance and the biases, using parameters `keep`"""
-        idx = [sampled.index(p) for p in keep]
+        idx = [params_all.index(p) for p in keep]
         Dk = D[:, idx]
         F = Dk.T @ inv_cov @ Dk + F_prior[np.ix_(idx, idx)]
         Finv = np.linalg.inv(F)
@@ -129,18 +135,22 @@ if __name__ == "__main__":
         return means, sigma2
 
     no_pca = [p for p in sampled if not p.startswith("roman_BARYON_Q")]
+    three_pcs = [p for p in params_all if p != "roman_BARYON_Q4"]
+    labels = {"3 PCs": "Q1..Q3 marginalized, as in the yamls", "4 PCs": "Q1..Q4 marginalized",
+              "no PCA": "Q fixed to 0"}
     results = {}
     for scale in (1.0, 0.5):
         log(f"\nComputing derivatives (step scale {scale}) ...")
         D, dS8 = derivatives(scale)
-        results[scale] = {"PCA": biases(D, dS8, sampled), "no PCA": biases(D, dS8, no_pca)}
+        results[scale] = {"3 PCs": biases(D, dS8, three_pcs), "4 PCs": biases(D, dS8, params_all),
+                          "no PCA": biases(D, dS8, no_pca)}
 
     pairs = [("BAHAMAS", "DMO"), ("OWLS-AGN", "DMO"), ("BAHAMAS", "OWLS-AGN")]
-    for label in ("PCA", "no PCA"):
+    for label, description in labels.items():
         means, sigma2 = results[1.0][label]
         means_half, sigma2_half = results[0.5][label]
         sig = np.sqrt(np.diag(sigma2))
-        log(f"\n=== {label} ({'Q1..Q3 marginalized' if label == 'PCA' else 'Q fixed to 0'}) ===")
+        log(f"\n=== {label} ({description}) ===")
         log(f"  Fisher errors: sigma(Omega_m) = {sig[0]:.4f}, sigma(S8) = {sig[1]:.4f}, "
             f"corr = {sigma2[0, 1]/sig[0]/sig[1]:.3f}")
         log("  Predicted mean shifts with respect to the truth (in units of sigma), and 2D bias:")
