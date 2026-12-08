@@ -14,7 +14,7 @@ def with_ref(contents, run):
     return contents
 
 # Challenge runs: one per data vector
-for i in range(1, 22):
+for i in range(1, 21):
     new_filename = f"MCMC_{i}.yaml"
     contents = template.replace("datavector_01.modelvector", f"datavector_{i:02d}.modelvector")
     contents = contents.replace("MCMC_1", f"MCMC_{i}")
@@ -28,7 +28,7 @@ MINIMIZER = """sampler:
     best_of: 2
 """
 sampler_start = template.index("sampler:")
-for i in range(1, 22):
+for i in range(1, 21):
     contents = template[:sampler_start] + MINIMIZER
     contents = contents.replace("datavector_01.modelvector", f"datavector_{i:02d}.modelvector")
     contents = contents.replace("MCMC_1", f"MIN_{i}")

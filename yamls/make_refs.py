@@ -13,7 +13,7 @@ SAMPLED = ["As_1e9", "ns", "H0", "omegab", "omegam", "w"] \
 
 if __name__ == "__main__":
     folder = sys.argv[1]
-    for i in range(1, 22):
+    for i in range(1, 21):
         path = os.path.join(folder, f"MIN_{i}.minimum.txt")
         if not os.path.exists(path):
             print(f"MIN_{i}: no minimum file, skipped")

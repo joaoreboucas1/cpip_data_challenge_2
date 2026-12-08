@@ -23,7 +23,6 @@ likelihood:
 params: !defaults
   - params_cosmo_wcdm
   - params_source_NLA
-  - refs/MCMC_14
 
 theory:
   camb:
